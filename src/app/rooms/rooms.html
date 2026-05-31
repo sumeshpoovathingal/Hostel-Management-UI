@@ -1,0 +1,196 @@
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="header-bar d-flex justify-content-between align-items-center mb-4">
+
+    <div class="d-flex align-items-center">
+      <h2 class="title mb-0">Hostel Dashboard</h2>
+    </div>
+
+    <button class="btn add-btn" (click)="openModal()">
+      + Add Room
+    </button>
+
+  </div>
+
+  <!-- Room Cards -->
+  <div class="row">
+
+    <div class="col-md-4 mb-3" *ngFor="let r of rooms">
+
+      <div class="card shadow-sm room-card">     
+
+        <div class="card-body">
+          <h5 class="card-title">Room {{ r.roomNumber }}</h5>
+
+          <p class="mb-1">
+            👥 {{ r.occupied }} / {{ r.capacity }}
+          </p>
+
+          <span 
+            class="badge"
+            [ngClass]="r.available > 0 ? 'bg-success' : 'bg-danger'">
+            {{ r.available > 0 ? 'Available' : 'Full' }}
+          </span>
+          <button class="tenant-btnview mt-3" (click)="viewTenants(r.id, r.roomNumber)"  [disabled]="r.occupied === 0">
+            👁 View Tenants
+          </button>
+          <!-- Add Tenant Button -->
+          <button class="btn tenant-btn mt-3" (click)="openTenant(r.id, r.roomNumber)" [disabled]="r.available === 0">
+            + Add Tenant
+          </button>
+
+        </div>
+
+        <!-- Delete Button -->
+        <button class="delete-btn" (click)="openDeleteModal(r.id)" [disabled]="r.occupied > 0">
+          🗑
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ✅ MODERN ADD ROOM MODAL -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div>
+        <h3>Add Room</h3>
+        <span class="room-badge">
+          {{ newRoom.roomNumber ? 'Room ' + newRoom.roomNumber : 'New Room' }}
+        </span>
+      </div>
+      <span class="close-btn" (click)="closeModal()">✖</span>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label>Room Number</label>
+        <input type="text"
+               class="input-field"
+               placeholder="Enter room number"
+               [(ngModel)]="newRoom.roomNumber">
+      </div>
+
+      <div class="form-group">
+        <label>Capacity</label>
+        <input type="number"
+               class="input-field"
+               placeholder="Enter capacity"
+               [(ngModel)]="newRoom.capacity">
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn cancel-btn" (click)="closeModal()">Cancel</button>
+
+      <button class="btn save-btn"
+              (click)="addRoom()"
+              [disabled]="isLoading">
+
+        <span *ngIf="!isLoading">Save Room</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="simple-toast" *ngIf="showToast">
+  {{ toastMessage }}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" *ngIf="showDeleteModal">
+
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <h4>Confirm Delete</h4>
+      <span class="close-btn" (click)="closeDeleteModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+      <p>Are you sure you want to delete?</p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn cancel-btn" (click)="closeDeleteModal()">Cancel</button>
+      <button class="btn save-btn" (click)="confirmDelete()">Yes, Delete</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Tenant Component -->
+<app-tenant
+  *ngIf="showTenantComponent"
+  [roomId]="selectedRoomId"
+  [roomnumber]="selectedRoomNum"
+  [tenantData]="selectedTenant"
+  (close)="closeTenant()"
+  (tenantAdded)="onTenantAdded()">
+</app-tenant>
+
+
+<div class="modal-overlay" *ngIf="showTenantList" (click)="closeTenantList()">
+
+  <div class="modal-card large" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <h3>Room {{ selectedRoomNum }} - Tenants</h3>
+      <span class="close-btn" (click)="closeTenantList()">✖</span>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <div *ngIf="tenantList.length === 0" class="text-center">
+        No tenants found
+      </div>
+
+      <div class="tenant-list">
+
+        <div class="tenant-item" *ngFor="let t of tenantList">
+
+          <!-- Image -->
+          <img *ngIf="t.imagePath"
+               [src]="'http://localhost:5047' + t.imagePath"
+               class="tenant-img"/>
+
+          <!-- Details -->
+          <div class="tenant-info">
+            <div class="name">{{ t.name }}</div>
+            <div class="phone">📞 {{ t.phone }}</div>
+            <div class="address">📍 {{ t.address }}</div>
+          </div>
+          <button class="edit-btn" (click)="editTenant(t)">
+            ✏️
+          </button>
+           <button class="delete-tenant-btn" (click)="openTenantDelete(t.id)">
+            🗑
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,383 @@
+
+
+.room-card {
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  background: rgba(194, 120, 9, 0.15);
+  color: blcak;
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.card-title {
+  font-weight: bold;
+}
+
+body {
+  background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.header-bar {
+  padding: 15px 20px;
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Icon box */
+.icon-box {
+  font-size: 24px;
+  background: rgba(255,255,255,0.2);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+/* Title */
+.title {
+  color: rgb(174, 185, 16);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Button */
+.add-btn {
+  background: white;
+  color: #333;
+  font-weight: 600;
+  border-radius: 25px;
+  padding: 8px 18px;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #000;
+  color: white;
+  transform: scale(1.05);
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+  padding: 5px;
+}
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: fadeIn 0.3s ease;
+}
+
+/* Card */
+.modal-card {
+  width: 350px;
+  background: #ffffff;
+  border-radius: 12px;
+
+  padding: 20px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+  animation: slideUp 0.3s ease;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-header h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 16px;
+  color: #888;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Body */
+.modal-body label {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+  border: 1px solid #ddd;
+
+  transition: 0.2s;
+}
+
+.input-field:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(79,70,229,0.2);
+}
+
+/* Footer */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Buttons */
+.cancel-btn {
+  background: #e5e7eb;
+  color: #333;
+  border-radius: 8px;
+}
+
+.save-btn {
+  background: #4f46e5;
+  color: white;
+  border-radius: 8px;
+}
+
+.save-btn:hover {
+  background: #4338ca;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+.simple-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  background: #28a745;
+  color: white;
+
+  padding: 10px 18px;
+  border-radius: 6px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+
+  display: inline-block;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  border: none;
+  background: #ef4444;
+  color: white;
+
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+
+  cursor: pointer;
+}
+
+.delete-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #9ca3af;
+}
+
+.delete-btn:disabled:hover {
+  background: #9ca3af;
+}
+.tenant-btn {
+  width: 100%;
+  background: #4CAF50;
+  color: white;
+  border-radius: 8px;
+}
+
+.tenant-btn:hover {
+  background: #43a047;
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-card {
+  width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+
+  animation: scaleUp 0.3s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 20px;
+
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+}
+
+.room-badge {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 10px;
+  font-size: 12px;
+
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+}
+.view-btn {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+}
+.modal-card.large {
+  width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.tenant-list {
+  margin-top: 10px;
+}
+
+.tenant-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.tenant-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tenant-info .name {
+  font-weight: 600;
+}
+
+.phone, .address {
+  font-size: 13px;
+  color: #555;
+}
+.tenant-btnview {
+  width: 100%;
+  background: #e6dbdb;
+  color: rgb(24, 76, 97);
+  border-radius: 8px;
+}
+.edit-btn {
+  margin-left: auto;
+  background: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #d97706;
+}
+.delete-tenant-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+.delete-tenant-btn:hover {
+  background: #dc2626;
+}

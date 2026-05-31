@@ -1,0 +1,71 @@
+<div class="modal-overlay" (click)="closeModal()">
+
+  <div class="modal-card" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div>
+        <h3>{{ isEditMode ? 'Edit Tenant' : 'Add Tenant' }}</h3>
+        <span class="room-badge">Room {{ roomnumber }}</span>
+      </div>     
+
+        <div class="image-preview-container" *ngIf="imagePreview">
+
+    <img [src]="imagePreview" class="preview-img"/>
+    <span class="remove-img" (click)="removeImage()">✖</span>
+
+  </div>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text"
+               class="input-field"
+               placeholder="Enter tenant name"
+               [(ngModel)]="tenant.name">
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="number"
+       class="input-field"
+       placeholder="Enter phone number"
+       [(ngModel)]="tenant.phone"
+       maxlength="10"
+       (input)="validatePhone($event)">
+       <div class="error-text" *ngIf="phoneError">
+  {{ phoneError }}
+</div>
+      </div>
+      <div class="form-group">
+          <label>Address</label>
+          <textarea class="input-field"
+                    placeholder="Enter address"
+                    [(ngModel)]="tenant.address"></textarea>
+        </div>
+
+      <div class="image-upload-wrapper">
+  <!-- File Input -->
+        <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*">
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn cancel-btn" (click)="closeModal()">Cancel</button>
+
+      <button class="btn save-btn"
+              (click)="saveTenant()"
+              [disabled]="isLoading">
+
+        <span *ngIf="!isLoading">Save Tenant</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+
+      </button>
+    </div>
+
+  </div>
+
+</div>
